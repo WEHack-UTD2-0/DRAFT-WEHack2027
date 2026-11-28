@@ -1,45 +1,32 @@
 /* Jumbotron.css */
 
-.jumbotron {
-    background-image: 
-        /* url("/static/images/IMG_0847 1.png"),
-        url("/static/images/IMG_0847 2.png"), */
-        /* url("/static/images/backgroundnew.PNG"); */
-        url("/img/static/images/official-jumbo-finall.webp");
-    background-size: 
-        /* 300px auto,
-        300px auto, */
-        cover;
-    background-repeat: 
-        /* no-repeat,
-        no-repeat, */
-        no-repeat;
-    background-position:
-        /* top left,
-        bottom 420px right 0, */
-        top center;
-    padding: 2rem 1rem;
-    display: flex;
-    flex-direction: column;
-    /* justify-content: center;  OLD CODE*/ 
-    justify-content: flex-start;
-    max-height: 100vh;
+.jumbotron-bg-layer {
+  background-image: url("/img/static/images/wemart-hero.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+
+.jumbotron-interior-layer {
+  background-image: url("/img/static/images/storelight.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.jumbotron-text-overlay {
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .mentor-app {
-  filter: drop-shadow(0rem 0rem 0.7rem #C6DBEC);
+  filter: drop-shadow(0rem 0rem 0.7rem #A6CDC4);
 }
 .mentor-app:hover {
-  filter: drop-shadow(0rem 0rem 1rem #C6DBEC);
+  filter: drop-shadow(0rem 0rem 1rem #A6CDC4);
 }
-
-/* .jumbo-group {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 9rem;
-} */
 
 .jumbo-group {
   display: flex;
@@ -58,13 +45,12 @@
   gap: 1.3rem;
 }
 
-.jumbo-title{
-    text-shadow: 0rem 0rem 3rem white;
+.jumbo-title {
+  text-shadow: 0rem 0rem 3rem white;
 }
 
-
 .jumbo-text {
-    font-family: var(--font-zen-maru-gothic);
+  font-family: var(--font-marcellus);
 }
 
 .countdown-container {
@@ -100,14 +86,14 @@
   border-radius: 50%;
   box-shadow: 0px 25px 101.5px #D2AF71;
   color: #755642;
-  font-family: var(--font-dela-gothic-one);
+  font-family: var(--font-righteous);
 }
 
 .label {
-  color: #1F2A44;
+  color: #CCBA97;
   margin-top: 1rem;
   font-size: 12px;
-  font-family: var(--font-zen-maru-gothic);
+  font-family: var(--font-darker-grotesque);
 }
 
 /* Circle Sizes & Text Sizes */
@@ -148,45 +134,47 @@
 }
 
 /* Y-positioning using transform for vertical adjustment */
-  .circle-container.large {
-    transform: translateY(40px);
-  }
-  
-  .circle-container.medium {
-    transform: translateY(100px);
-  }
-  
-  .circle-container.small {
-    transform: translateY(20px);
-  }
+.circle-container.large {
+  transform: translateY(40px);
+}
 
-  .circle-container.smallest {
-    transform: translateY(0px);
-  }
+.circle-container.medium {
+  transform: translateY(100px);
+}
+
+.circle-container.small {
+  transform: translateY(20px);
+}
+
+.circle-container.smallest {
+  transform: translateY(0px);
+}
 
 /* Media Queries */
 @media (max-width: 780px) {
-  .jumbotron {
+  .jumbotron-bg-layer {
+    background-size: cover;
+    background-position: top center;
+  }
+
+  .jumbotron-text-overlay {
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Center content vertically */
-    align-items: center; /* Center content horizontally */
-    min-height: 100vh; /* Ensure the jumbotron takes up the full viewport height */
-    background-size: cover;
-    background-position: top left;
+    justify-content: center;
+    align-items: center;
   }
 
   .jumbo-group {
     display: flex;
     flex-direction: column;
-    align-items: center; /* Center the title horizontally */
-    justify-content: center; /* Center the title vertically */
-    text-align: center; /* Center-align the text */
-    margin-top: 0; /* Remove any top margin */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 0;
   }
 
   .jumbo-title {
-    font-size: 2.5rem; /* Adjust font size for smaller screens */
+    font-size: 2.5rem;
     text-align: center;
     line-height: 3rem;
     text-shadow: 0rem 0rem 5rem black,
@@ -194,21 +182,20 @@
   }
 
   .jumbo-text {
-    font-size: 1.5rem; /* Adjust font size for smaller screens */
+    font-size: 1.5rem;
     text-align: center;
     font-weight: 300;
     text-shadow: 0rem 0rem 5rem black,
                  1px 1px 3px rgba(0, 0, 0, 0.5);
   }
 }
-  
 
 @media (min-width: 1024px) {
-  .jumbotron {
+  .jumbotron-text-overlay {
     gap: 6rem;
   }
 }
 
 .circle p {
-  font-family: var(--font-shojumaru);
+  font-family: var(--font-junge);
 }
