@@ -248,3 +248,58 @@ body:has(.wemart) {
 		animation-duration: .01ms !important;
 	}
 }
+
+/* Magazine stand + shopping list embedded in the main landing page (StandAndList.tsx).
+   Same base styles as .wemart, without taking over the page background. */
+.wemart-embed {
+	position: relative;
+	line-height: normal;
+	color: #4a3a30;
+	font-family: "Zen Maru Gothic", system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+.wemart-embed *,
+.wemart-embed *::before,
+.wemart-embed *::after {
+	box-sizing: border-box;
+}
+.wemart-embed h2 {
+	font-family: "Yusei Magic", sans-serif;
+}
+.wemart-embed p {
+	font-family: inherit;
+}
+.wemart-embed section[id] {
+	scroll-margin-top: 80px;
+}
+
+/* Magazines: intro text on the left, vertically centred on a full-height stand on the right.
+   Stacks (text above stand) on narrow screens. */
+.mag-layout {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(24px, 5vw, 80px);
+}
+.mag-layout .mag-intro {
+	align-items: flex-start;
+	text-align: left;
+	max-width: 700px;
+}
+.mag-layout .mag-stand {
+	flex: none;
+	width: min(48vw, calc((100vh - 110px) * 1000 / 1500), 760px);
+}
+@media (max-width: 800px) {
+	.mag-layout {
+		flex-direction: column;
+	}
+	.mag-layout .mag-intro {
+		align-items: center;
+		text-align: center;
+	}
+	.mag-layout .mag-stand {
+		width: min(92vw, 520px);
+	}
+}

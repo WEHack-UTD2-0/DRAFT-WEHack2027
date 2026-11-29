@@ -62,12 +62,12 @@ export const magazineStand = {
 	// Clickable area over each magazine, in % of the 1000×1500 illustration [left, top, width, height].
 	// Approximate. Check them by eye after any change to the art.
 	spots: [
-		[13.7, 14.5, 22.3, 20.3],
-		[51.5, 14.7, 23.3, 20.2],
-		[13.3, 36.5, 21.5, 20.3],
-		[49.4, 36.9, 25.8, 20.1],
-		[13.2, 59.0, 22.0, 20.2],
-		[47.8, 59.0, 24.0, 20.3],
+		[20.8, 16.9, 17.8, 16.3],
+		[54.4, 16.9, 17.8, 16.3],
+		[20.8, 36.7, 17.8, 16.3],
+		[54.4, 36.7, 17.8, 16.3],
+		[20.8, 56.3, 17.8, 16.3],
+		[54.4, 56.3, 17.8, 16.3],
 	] as [number, number, number, number][],
 };
 

@@ -3,7 +3,8 @@ import About from "./sections/About/About";
 import Sponsor from "./sections/Sponsor/Sponsor";
 import MLHBadge from "@/components/landing/MLHBadge";
 import Footer from "./sections/Footer/Footer";
-import FAQ from "./sections/FAQ/FAQ";
+// import FAQ from "./sections/FAQ/FAQ";
+import StandAndList from "@/components/wemart/StandAndList";
 import Testimonials from "@/app/sections/Testimonials/Testimonials";
 // import Countdown from "./sections/Countdown/Countdown";
 import Gallery from "@/components/Gallery/Gallery";
@@ -34,7 +35,7 @@ export default function Home() {
         <Testimonials />
         <Sponsor />
         <Donations />
-        <FAQ />
+        <StandAndList />
         {/* <Team/> */}
         <Footer />
       </WEMartScrollExperience>

@@ -234,24 +234,24 @@ export default function Magazines() {
 	);
 
 	return (
-		<section id="archive" style={{ padding: "clamp(40px,6vh,72px) 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 40, color: INK }}>
-			<div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, textAlign: "center" }}>
-				<div style={{ display: "flex", alignItems: "center", gap: 12, background: "#BCD5D8", padding: "9px 16px", borderRadius: 8, border: `1.8px solid ${INK}`, boxShadow: "0 4px 7px rgba(74,58,48,.28)" }}>
-					<span style={{ font: `500 11px ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 04</span>
-					<span style={{ fontFamily: YUSEI, fontSize: 18 }}>MAGAZINES</span>
-					<span style={{ fontWeight: 700 }}>雑誌</span>
+		<section id="archive" className="mag-layout" style={{ padding: "clamp(40px,6vh,72px) 20px", color: INK }}>
+			<div className="mag-intro" style={{ display: "flex", flexDirection: "column", gap: "clamp(16px,2.6vw,40px)" }}>
+				<div style={{ display: "flex", alignItems: "center", gap: "clamp(10px,1vw,16px)", background: "#BCD5D8", padding: "clamp(8px,.9vw,14px) clamp(14px,1.5vw,24px)", borderRadius: 8, border: `1.8px solid ${INK}`, boxShadow: "0 4px 7px rgba(74,58,48,.28)" }}>
+					<span style={{ font: `500 clamp(10px,.85vw,14px) ${MONO}`, background: "#fff", color: "#76aecc", padding: "3px 7px", borderRadius: 3 }}>AISLE 04</span>
+					<span style={{ fontFamily: YUSEI, fontSize: "clamp(16px,1.6vw,26px)" }}>MAGAZINES</span>
+					<span style={{ fontWeight: 700, fontSize: "clamp(15px,1.4vw,22px)" }}>雑誌</span>
 				</div>
-				<h2 style={{ margin: 0, fontFamily: YUSEI, fontWeight: 400, fontSize: "clamp(34px,5vw,64px)", lineHeight: 1 }}>
-					Back issues, {newest}–{oldest}
+				<h2 style={{ margin: 0, fontFamily: YUSEI, fontWeight: 400, fontSize: "clamp(36px,6.6vw,112px)", lineHeight: 1.05 }}>
+					Back issues, <span style={{ whiteSpace: "nowrap" }}>{newest}–{oldest}</span>
 				</h2>
-				<p style={{ margin: 0, fontSize: 17, maxWidth: "46ch", lineHeight: 1.5 }}>
+				<p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,24px)", maxWidth: "32ch", lineHeight: 1.6 }}>
 					Every WEHack theme so far, newest on top. Pick one off the rack and flip through.
 				</p>
 			</div>
 
 			{/* Magazine stand illustration with a clickable area over each magazine (row by row,
 			    newest first, matching content.ts). Hovering or focusing one lifts and tilts it. */}
-			<div className="mag-stand" style={{ position: "relative", width: "clamp(260px,32vw,420px)", aspectRatio: "1000 / 1500" }}>
+			<div className="mag-stand" style={{ position: "relative", aspectRatio: "1000 / 1500" }}>
 				<img src={layered ? stand.empty : stand.flat} alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", userSelect: "none" }} />
 				{magData.map((m, i) => {
 					const [l, t, w, h] = stand.spots[i];
