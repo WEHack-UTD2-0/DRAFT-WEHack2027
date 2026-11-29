@@ -58,9 +58,6 @@ function Freezer() {
           Ice Cream <span className="freezer-jp">アイス</span>
         </span>
         <h2 className="freezer-title">Freshly frozen memories</h2>
-        <p className="freezer-sub">
-          Scoops from last year's WEHack. Scroll down and the lids slide open.
-        </p>
       </div>
 
       <div className="freezer-cabinet">
