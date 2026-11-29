@@ -23,11 +23,11 @@ function LiveStream() {
         <div className="checkout">
         <div className="checkout-tv">
           <span className="recap-sign"><span className="jp-text">お会計</span> · Recap</span>
-          {/* iframe is positioned over the screen area of the TV png (541x455) */}
+          {/* iframe is positioned over the screen area of the TV png (1216x1181) */}
           <img src="/img/static/images/wemart-tv.png" alt="" className="w-full h-auto block" />
           <iframe
             className="absolute bg-black"
-            style={{ left: '7.8%', top: '26.5%', width: '82.5%', height: '47%' }}
+            style={{ left: '5.6%', top: '20.4%', width: '82.5%', height: '42.6%' }}
             src="https://www.youtube.com/embed/HMght4Po7KM"
             title="WEHack live stream"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
