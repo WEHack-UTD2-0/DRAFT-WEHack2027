@@ -111,6 +111,12 @@
   object-fit: cover;
 }
 
+/* soft glow on hover; lids must not swallow the pointer */
+.freezer-lid { pointer-events: none; }
+.freezer-photo { transition: box-shadow 0.25s ease, filter 0.25s ease; }
+.freezer-photo:hover { box-shadow: 0 0 1.2cqw 0.3cqw rgba(255, 247, 218, 0.9), 0 0 3cqw 0.8cqw rgba(240, 182, 214, 0.7); filter: brightness(1.06) saturate(1.08); }
+.freezer-tub:has(.freezer-photo:hover) { z-index: 2; }
+
 /* sliding glass lids */
 .freezer-lid {
   position: absolute;
