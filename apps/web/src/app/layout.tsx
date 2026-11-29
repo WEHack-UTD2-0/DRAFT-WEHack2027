@@ -3,54 +3,37 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/react";
 import { defaultTheme } from "config";
-import { neobrutalism } from "@clerk/themes";
 import Script from "next/script";
-import { Inknut_Antiqua, Nunito, Junge, Julius_Sans_One, Righteous, Darker_Grotesque, Sriracha, Cinzel_Decorative, Gantari, Marcellus, Cormorant_Garamond} from "next/font/google";
+import {
+	Dela_Gothic_One,
+	Zen_Maru_Gothic,
+	IBM_Plex_Mono,
+} from "next/font/google";
 import type { Metadata } from "next";
-import { clerkEnabled } from "@/lib/clerk-enabled";
 
 export const dynamic = "force-dynamic";
 
-const righteous = Righteous({
-	subsets: ['latin'],
-	variable: '--font-righteous',
-	weight: '400'
-  });
-  
-const darker_grotesque = Darker_Grotesque({
-	subsets: ['latin'],
-	variable: '--font-darker-grotesque',
-  });
+const dela_gothic = Dela_Gothic_One({
+	subsets: ["latin"],
+	variable: "--font-dela-gothic",
+	weight: "400",
+});
 
-const cinzel_decorative = Cinzel_Decorative({
-	subsets: ['latin'],
-	variable: '--font-cinzel-decorative',
-	weight: ['400']
-  });
+const zen_maru = Zen_Maru_Gothic({
+	subsets: ["latin"],
+	variable: "--font-zen-maru",
+	weight: ["400", "500", "700", "900"],
+});
 
-const marcellus = Marcellus({
-	subsets: ['latin'],
-	variable: '--font-marcellus',
-	weight: '400'
-  });
-
-const gantari = Gantari({
-	subsets: ['latin'],
-	variable: '--font-gantari',
-	weight: ['100', '700']
-  });
-
-const cormorant_garamond = Cormorant_Garamond({
-	subsets: ['latin'],
-	variable: '--font-cormorant-garamond',
-	weight: ['300', '400', '700']
-  });
-
-
+const ibm_plex_mono = IBM_Plex_Mono({
+	subsets: ["latin"],
+	variable: "--font-ibm-plex-mono",
+	weight: ["400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
-	title: "WEHack",
-	description: "WEHack 25-26 Website",
+	title: "WEHack 2027 — A Trip to WEMart",
+	description: "A Trip to WEMart — WEHack 2027 (April 17–18, 2027)",
 };
 
 export default function RootLayout({
@@ -59,16 +42,26 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	const theme = cookies().get("hk_theme")?.value || defaultTheme;
-	const page = (
-			<html lang="en">
+	return (
+		<ClerkProvider
+			appearance={{
+				variables: {
+					colorPrimary: "#538FDD",
+					colorBackground: "#00072D",
+					colorText: "#C5D9EB",
+					colorTextSecondary: "#EDD0E0",
+					colorInputBackground: "#060F38",
+					colorInputText: "#FFFFFF",
+					borderRadius: "0.75rem",
+					fontFamily: "var(--font-zen-maru), sans-serif",
+				},
+			}}
+		>
+			<html
+				lang="en"
+				className={`${theme} ${dela_gothic.variable} ${zen_maru.variable} ${ibm_plex_mono.variable}`}
+			>
 				<head>
-					{/* WEmart fonts: Yusei Magic, Zen Maru Gothic, IBM Plex Mono; Pinyon Script, Nunito and Barlow Condensed for the magazine covers */}
-					<link rel="preconnect" href="https://fonts.googleapis.com" />
-					<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-					<link
-						rel="stylesheet"
-						href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Pinyon+Script&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,900&family=Barlow+Condensed:wght@500;600&display=swap"
-					/>
 					{/* google analytics tag */}
 					<Script
 						async
@@ -81,19 +74,16 @@ export default function RootLayout({
 						gtag('js', new Date());
 
 						gtag('config', 'G-R5CQZPXHFV');
-
 						`}
 					</Script>
 				</head>
-				<body
-					className={`${cinzel_decorative.variable} ${marcellus.variable} ${cormorant_garamond.variable} ${gantari.variable}`}
-				>
+				<body className="bg-[#00072D] text-[#C5D9EB] antialiased">
 					{children}
 					<Analytics />
 				</body>
 			</html>
+		</ClerkProvider>
 	);
-	return clerkEnabled ? <ClerkProvider>{page}</ClerkProvider> : page;
 }
 
 export const runtime = "edge";
