@@ -4,8 +4,8 @@ import "./Freezer.css";
 
 const IMG = "/img/static/images/freezer";
 
-// 10 tubs: the last two repeat photos 2 and 1 until there are more
-const PICS = [1, 2, 3, 4, 5, 6, 7, 8, 2, 1].map((n) => `${IMG}/pic-${n}.webp`);
+// 10 tubs, one photo each
+const PICS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `${IMG}/pic-${n}.webp`);
 
 // tub centres as % of the freezer image (5 columns, 2 rows); tubs touch: spacing equals the tub width
 const COLS = [13.68, 31.84, 50, 68.16, 86.32];
