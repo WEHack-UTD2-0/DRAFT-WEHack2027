@@ -10,7 +10,18 @@ export const NEXT_YEAR = "2027";
 //   "officer-0": "/img/wemart/officers/president.jpg",
 //   "team-0": "/img/wemart/teams/tech.jpg",
 //   "mag-2026-cover": "/img/wemart/mags/2026-cover.jpg",   (and -p1 for the inside photo)
-export const photos: Record<string, string> = {};
+export const photos: Record<string, string> = {
+	// Issue viewer: first page (cover) of each back issue
+	"mag-2026-cover": "/img/wemart/issues/2026.jpg", // Night at the Museum poster
+	"mag-2025-cover": "/img/wemart/issues/2025.jpg", // Timeless Moments Await flyer
+	"mag-2024-cover": "/img/wemart/issues/2024.jpg", // Enchanted to be Here logo
+	"mag-2023-cover": "/img/wemart/issues/2023.jpg", // Adventure is Out There backdrop
+	"mag-2022-cover": "/img/wemart/issues/2022.jpg", // The Future is Now registration post
+	"mag-2020-cover": "/img/wemart/issues/2020.png", // Robotics logo (transparent, 300×300)
+};
+// Cover art that is a logo on a transparent background: shown without the outlined frame,
+// centred and no larger than the file itself.
+export const unframedCovers = new Set(["mag-2020-cover"]);
 
 // ---------- 02 Ice cream / Officers ----------
 export const officers: { name: string; role: string; flavor: string }[] = [
@@ -33,20 +44,71 @@ export const sponsorTiers: { label: string; color: string; w: number; dome: numb
 
 // ---------- 04 Magazines / Past WEHacks ----------
 // NEWEST FIRST, exactly 6: one per magazine in the stand illustration (row by row, left then
-// right). Volume numbers count down automatically. `blurb` is the editor's letter in the viewer.
-// TODO(content): confirm each year and title against the real WEHack archive (was there a 2021?)
-// and replace every placeholder blurb with a short recap of that year.
+// right). Volume numbers count down automatically. `blurb` and `facts` fill the editor's letter
+// (second page of the viewer). Counts and sponsors are from each year's Devpost.
+// There was no full WEHack in 2021 (only "Springboard", a small online practice event).
 /** How a cover's title is lettered in the issue viewer, matching that magazine on the stand. */
 export type Lettering = "museum" | "timeless" | "enchanted" | "adventure" | "future" | "robotics";
 
 // `bg` and `lettering` match each magazine's look in magazine-stand.png.
-export const magazines: { year: string; title: string; bg: string; lettering: Lettering; line: string; headline: string; blurb: string }[] = [
-	{ year: "2026", title: "Night at the Museum", bg: "#f6e3ee", lettering: "museum", line: "After-hours exhibits", headline: "Night at the Museum", blurb: "TODO: a short recap of WEHack 2026: the theme, the vibe, the moment everyone still talks about." },
-	{ year: "2025", title: "Timeless Moments Await", bg: "#c5d9eb", lettering: "timeless", line: "Moments worth keeping", headline: "Timeless Moments Await", blurb: "TODO: a short recap of WEHack 2025." },
-	{ year: "2024", title: "Enchanted to be Here", bg: "#c5d9eb", lettering: "enchanted", line: "Apps that captivate", headline: "Enchanted to be Here", blurb: "TODO: a short recap of WEHack 2024." },
-	{ year: "2023", title: "Adventure is Out There", bg: "#f6f2cb", lettering: "adventure", line: "Travel, risk, bold ideas", headline: "Adventure is Out There", blurb: "TODO: a short recap of WEHack 2023." },
-	{ year: "2022", title: "The Future is Now", bg: "#f6f2cb", lettering: "future", line: "Innovate, make change", headline: "The Future is Now", blurb: "TODO: a short recap of WEHack 2022." },
-	{ year: "2020", title: "Robotics", bg: "#feebf6", lettering: "robotics", line: "Inaugural issue · hardware + software", headline: "Robotics", blurb: "TODO: a short recap of WEHack 2020, the inaugural issue." },
+export const magazines: {
+	year: string;
+	title: string;
+	bg: string;
+	lettering: Lettering;
+	line: string;
+	headline: string;
+	blurb: string;
+	facts: [string, string][];
+}[] = [
+	{
+		year: "2026", title: "Night at the Museum", bg: "#f6e3ee", lettering: "museum", line: "After-hours exhibits", headline: "Night at the Museum",
+		blurb: "WEHack turned into a museum for one night. Hackers used history and tech to “learn from the past, improve the present, and inspire the future.” The doors opened with “The museum is now open!” and the night had workshops on ethical hacking, system design, and cybersecurity.",
+		facts: [
+			["Hackers", "301 participants"],
+			["Sponsors", "State Farm, CBRE, Fidelity, Capital One"],
+		],
+	},
+	{
+		year: "2025", title: "Timeless Moments Await", bg: "#c5d9eb", lettering: "timeless", line: "Moments worth keeping", headline: "Timeless Moments Await",
+		blurb: "This year was about time. Teams drew on the past, present, and future to build connections, make everyday life better, and open up new possibilities. New tracks also brought in business and design.",
+		facts: [
+			["Hackers", "256 participants"],
+			["Tracks", "BizTech with Women in Technology & Business, Design Time with the UX Club, plus challenges from Verizon, CBRE, Capital One"],
+		],
+	},
+	{
+		year: "2024", title: "Enchanted to be Here", bg: "#c5d9eb", lettering: "enchanted", line: "Apps that captivate", headline: "Enchanted to be Here",
+		blurb: "2024 was a storybook year. The theme pulled from fairy tales, folklore, and mythology. Sponsor challenges ranged from using gen AI to catch insurance fraud to improving onboarding for new UTD engineering students.",
+		facts: [
+			["Hackers", "145 participants · $3,580 in prizes"],
+			["Sponsors", "L3Harris, State Farm, CBRE"],
+		],
+	},
+	{
+		year: "2023", title: "Adventure is Out There", bg: "#f6f2cb", lettering: "adventure", line: "Travel, risk, bold ideas", headline: "Adventure is Out There",
+		blurb: "2023 was all about adventure: travel, taking risks, and bold, creative new ideas.",
+		facts: [
+			["Hackers", "303 participants · $2,845 in prizes"],
+			["Sponsors", "Toyota, State Farm, CBRE, L3Harris, JP Morgan & Chase, Axxess"],
+		],
+	},
+	{
+		year: "2022", title: "The Future is Now", bg: "#f6f2cb", lettering: "future", line: "Innovate, make change", headline: "The Future is Now",
+		blurb: "This was WEHack’s first year back on campus. Hackers built for electric vehicles with Toyota, apps around State Farm’s “Here to help life go right,” and data tools for CBRE.",
+		facts: [
+			["Hackers", "69 participants · $9,220 in prizes"],
+			["Sponsors", "Toyota, State Farm, Match, Texas Instruments, CBRE, AT&T, JPMorgan Chase"],
+		],
+	},
+	{
+		year: "2020", title: "Robotics", bg: "#feebf6", lettering: "robotics", line: "Inaugural issue · hardware + software", headline: "Robotics",
+		blurb: "This is where it all started. WEHack began as UTD’s first hackathon for women and non-binary people, and it was fully online. The robotics theme asked teams to tackle a current problem in the robotics industry.",
+		facts: [
+			["Hackers", "83 participants · $8,023 in prizes"],
+			["Sponsors", "Toyota, Axxess, Celanese, Raytheon Technologies, Match, Qorvo, CoreLogic"],
+		],
+	},
 ];
 
 // The magazine stand illustration (files in apps/web/public/img/wemart/).

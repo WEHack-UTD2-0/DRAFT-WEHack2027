@@ -4,7 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Photo from "./Photo";
 import { prefersReducedMotion } from "./frame";
-import { magazines as magData, magazineStand as stand, NEXT_YEAR, type Lettering } from "./content";
+import { magazines as magData, magazineStand as stand, NEXT_YEAR, photos, unframedCovers, type Lettering } from "./content";
 
 const INK = "#4a3a30";
 const YUSEI = "'Yusei Magic', sans-serif";
@@ -139,6 +139,8 @@ export default function Magazines() {
 
 	const cur = magData[mag ?? 0];
 	const curVol = vol(mag ?? 0);
+	const coverArt = photos[`mag-${cur.year}-cover`];
+	const coverUnframed = unframedCovers.has(`mag-${cur.year}-cover`);
 	const P = page;
 	// Leaf i is flipped once page > i. Unflipped leaves stack in order; flipped ones the other way.
 	const leaf = (i: number) => ({ transform: `rotateY(${P > i ? -180 : 0}deg)`, zIndex: P > i ? i + 1 : 2 - i });
@@ -170,9 +172,18 @@ export default function Magazines() {
 					<div className="mag-leaf" style={leaf(0)}>
 						<div className="mag-face cover" style={{ ...face(cur.bg), padding: "clamp(16px,2.6vw,28px)", gap: 14 }}>
 							<div style={{ ...title, margin: 0 }}>{cur.title}</div>
-							<div style={{ ...panel, flex: 1, background: "rgba(255,255,255,.55)" }}>
-								<Photo plain id={`mag-${cur.year}-cover`} label={`Cover art, WEHack ${cur.year}`} />
-							</div>
+							{coverArt ? (
+								// Frame hugs the cover art: it shrinks to the image's shape instead of a fixed box
+								<div style={{ flex: 1, minHeight: 0, position: "relative" }}>
+									<div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+										<img src={coverArt} alt={`Cover art, WEHack ${cur.year}`} draggable={false} style={coverUnframed ? { display: "block", maxWidth: "min(100%, 300px)", maxHeight: "min(100%, 300px)", width: "auto", height: "auto" } : { ...panel, display: "block", maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto" }} />
+									</div>
+								</div>
+							) : (
+								<div style={{ ...panel, flex: 1, background: "rgba(255,255,255,.55)" }}>
+									<Photo plain id={`mag-${cur.year}-cover`} label={`Cover art, WEHack ${cur.year}`} />
+								</div>
+							)}
 							<div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 10 }}>
 								<span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
 									<span style={label}>Vol. {curVol} · WEHack {cur.year}</span>
@@ -181,11 +192,19 @@ export default function Magazines() {
 								<span style={{ ...title, fontSize: "clamp(30px,4.4vw,50px)", lineHeight: 0.8, textTransform: "none", fontVariant: "normal" }}>{yy(cur.year)}</span>
 							</div>
 						</div>
-						<div className="mag-face back" style={{ ...face(PAPER), padding: "clamp(16px,3vw,32px)", gap: 14 }}>
+						<div className="mag-face back letter" style={{ ...face(PAPER), padding: "clamp(14px,2.4vw,28px)", gap: "clamp(6px,1vh,12px)" }}>
 							<span style={label}>Editor&apos;s letter · {cur.year}</span>
-							<span style={{ ...title, fontSize: "clamp(24px,3.4vw,38px)" }}>{cur.headline}</span>
-							<p style={{ margin: 0, fontFamily: "inherit", fontSize: "clamp(13px,1.4vw,16px)", lineHeight: 1.6, color: INK }}>{cur.blurb}</p>
-							<span style={{ marginTop: "auto", fontWeight: 700, fontSize: 17 }}>— WEHack {cur.year} team</span>
+							<span style={{ ...title, fontSize: "clamp(20px,2.8vw,32px)" }}>{cur.headline}</span>
+							<p style={{ margin: 0, fontFamily: "inherit", fontSize: "clamp(11px,1.05vw,14px)", lineHeight: 1.5, color: INK }}>{cur.blurb}</p>
+							{/* Quick facts: date/venue, turnout, sponsors */}
+							<dl style={{ margin: "auto 0 0", display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 12, rowGap: 6, paddingTop: 10, borderTop: `2px dashed ${WIRE}`, fontSize: "clamp(10.5px,.95vw,13px)", lineHeight: 1.4, color: INK }}>
+								{cur.facts.map(([k, v]) => (
+									<React.Fragment key={k}>
+										<dt style={{ ...label, fontSize: "clamp(9px,.75vw,11px)", paddingTop: 2 }}>{k}</dt>
+										<dd style={{ margin: 0, fontWeight: 700 }}>{v}</dd>
+									</React.Fragment>
+								))}
+							</dl>
 						</div>
 					</div>
 

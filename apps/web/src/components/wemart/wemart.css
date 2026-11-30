@@ -102,6 +102,10 @@ body:has(.wemart) {
 	background: transparent;
 	background-image: none;
 }
+/* Issue viewer art (posters, flyers) is shown whole, not cropped */
+.wm-photo.plain img {
+	object-fit: contain;
+}
 .wm-photo span {
 	font: 500 8px "IBM Plex Mono", monospace;
 	padding: 4px;
@@ -194,6 +198,12 @@ body:has(.wemart) {
 }
 .mag-face.back {
 	transform: rotateY(180deg);
+}
+/* Editor's letter: scrolls inside the page when the book is small (phones) */
+.mag-face.letter {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
 }
 
 /* Issue viewer buttons: pink wire pills, doubled like the stand's wire pockets */
