@@ -1,45 +1,54 @@
-import c from "config";
-import Link from "next/link";
-import { Button } from "@/components/shadcn/ui/button";
+"use client";
+import React from 'react';
+import './Jumbotron.css';
 
-export default function Page() {
-	return (
-		<main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col items-center justify-center bg-[#00072D] px-4 py-10 sm:px-6">
-			<div className="fixed left-1/2 top-[calc(50%+7rem)] hidden h-[40vh] w-[800px] max-w-screen sm:block" />
-			<h1
-				className="mb-8 text-center text-3xl tracking-wide sm:mb-10 sm:text-6xl md:text-7xl"
-				style={{
-					fontFamily: "var(--font-dela-gothic), 'Dela Gothic One', sans-serif",
-					color: "#538FDD",
-					textShadow: `
-						-2px -2px 0 #FFFDF7,
-						 2px -2px 0 #FFFDF7,
-						-2px  2px 0 #FFFDF7,
-						 2px  2px 0 #FFFDF7,
-						 4px  4px 0 #EFB5D5
-					`,
-				}}
-			>
-				{c.hackathonName}
-			</h1>
-			<div
-				className="relative flex w-full max-w-[520px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-[#538FDD] bg-[#FFFDF7] p-6 text-center shadow-lg sm:gap-5 sm:p-9"
-				style={{ fontFamily: "var(--font-zen-maru), 'Zen Maru Gothic', sans-serif" }}
-			>
-				<h2 className="text-lg font-bold text-[#142952] sm:text-2xl">
-					Thank you for submitting your application for WEHack 2027!
-				</h2>
-				<p className="text-balance text-base font-medium text-[#142952]/85 sm:text-lg">
-					Your registration has been submitted. We will review it soon and notify you when it is approved.
-				</p>
-				<Link href="/">
-					<Button className="w-full rounded-full bg-[#538FDD] px-6 font-bold text-white transition-colors hover:bg-[#142952] sm:w-auto">
-						Go Home
-					</Button>
-				</Link>
-			</div>
-		</main>
-	);
+function Jumbotron() {
+  return (
+    <section className='jumbotron md:h-[80rem]' id="home">
+      <div className='jumboText-container flex flex-col items-start text-left'>
+        <div className='jumbo-group md:ml-[1rem] mt-16 md:mt-[5rem] flex flex-col items-start'>
+          
+          {/* Subtitle / Header Tag */}
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs uppercase tracking-[0.35em] text-[#D09C51] font-mono">
+              ― ２０２７年開催 ―
+            </span>
+            <span className="text-xs md:text-sm text-[#FFE9D7]/80 uppercase tracking-widest font-mono">
+              WEHack Presents
+            </span>
+          </div>
+
+          {/* Japanese Display Title */}
+          <h1 className='font-shojumaru text-[#FFE9D7] text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-[0.2em] drop-shadow-[0_4px_16px_rgba(208,156,81,0.3)] my-2'>
+            『 ＷＥＨＡＣＫ ２０２７ 』
+          </h1>
+
+          {/* Subheader / Tagline */}
+          <div className="flex items-center gap-3 my-2">
+            <span className="text-xs sm:text-sm uppercase tracking-[0.35em] text-[#C9D5E3]/80 font-mono">
+              [ COMING SOON ]
+            </span>
+            <span className="text-sm md:text-xl text-[#C9D5E3] font-light">
+              • Spring 2027
+            </span>
+          </div>
+
+          {/* Action Button */}
+          <div className='jumbo-buttons flex flex-row items-start space-x-4 mt-6'>
+            <a 
+              href="https://events.mlh.com/events/14391-wehack-2027" 
+              className="px-8 py-4 rounded-xl font-bold transition-all duration-200 text-[#1a1a1a] bg-[#FFE9D7] hover:bg-[#CCBA97] transform hover:scale-[1.02] shadow-xl text-lg inline-block"
+              target="_blank" 
+              rel="noreferrer"
+            >
+              Fill out our Interest Form!
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export const runtime = "edge";
+export default Jumbotron;
