@@ -18,12 +18,12 @@ export const photos: Record<string, string> = {
 	"mag-2023-cover": "/img/wemart/issues/2023-cover.jpg", // Adventure is Out There backdrop
 	"mag-2022-cover": "/img/wemart/issues/2022-cover.jpg", // The Future is Now registration post
 	"mag-2020-cover": "/img/wemart/issues/2020-cover.png", // Robotics logo (transparent, 300×300)
-	"mag-2026-p1": "/img/wemart/issues/2026-photo.jpg", // group photo
-	"mag-2025-p1": "/img/wemart/issues/2025-photo.jpg", // group photo
-	"mag-2024-p1": "/img/wemart/issues/2024-photo.jpg", // group photo
-	"mag-2023-p1": "/img/wemart/issues/2023-photo.jpg", // group photo
-	"mag-2022-p1": "/img/wemart/issues/2022-photo.jpg", // group photo
-	"mag-2020-p1": "/img/wemart/issues/2020-photo.jpg", // group photo
+	"mag-2026-p1": "/img/wemart/issues/2026-photo.jpg", // photo collage
+	"mag-2025-p1": "/img/wemart/issues/2025-photo.jpg", // photo collage
+	"mag-2024-p1": "/img/wemart/issues/2024-photo.jpg", // photo collage
+	"mag-2023-p1": "/img/wemart/issues/2023-photo.jpg", // photo collage
+	"mag-2022-p1": "/img/wemart/issues/2022-photo.jpg", // photo collage
+	"mag-2020-p1": "/img/wemart/issues/2020-photo.jpg", // photo collage
 };
 // Cover art that is a logo on a transparent background: shown without the outlined frame,
 // centred and no larger than the file itself.

@@ -216,7 +216,7 @@ export default function Magazines() {
 								// Frame hugs the photo, like the cover art
 								<div style={{ flex: 1, minHeight: 0, position: "relative" }}>
 									<div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-										<img src={photos[`mag-${cur.year}-p1`]} alt={`WEHack ${cur.year} group photo`} draggable={false} style={{ ...panel, display: "block", maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto" }} />
+										<img src={photos[`mag-${cur.year}-p1`]} alt={`WEHack ${cur.year} photo collage`} draggable={false} style={{ ...panel, display: "block", maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto" }} />
 									</div>
 								</div>
 							) : (
